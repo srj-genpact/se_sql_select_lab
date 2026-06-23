@@ -41,8 +41,14 @@ df_short_title = pd.read_sql("SELECT SUBSTR(jobTitle, 1, 2) AS short_title FROM 
 
 # STEP 8
 # Replace None with your code
-sum_total_price = None
+sum_total_price = pd.read_sql("SELECT ROUND(priceEach * quantityOrdered) FROM orderDetails", conn).sum().values
 
 # STEP 9
 # Replace None with your code
-df_day_month_year = None
+df_day_month_year = pd.read_sql("""
+    SELECT orderDate, 
+           strftime('%d', orderDate) AS day, 
+           strftime('%m', orderDate) AS month, 
+           strftime('%Y', orderDate) AS year 
+    FROM orders
+""", conn)
